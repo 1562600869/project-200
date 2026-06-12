@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grid 栅格布局示例 · repeat(3, 1fr) + gap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Grid 栅格布局示例</h1>
+  <p class="subtitle">
+    使用 <code>grid-template-columns: repeat(3, 1fr)</code> 创建三列等宽布局，
+    用 <code>gap</code> 控制卡片间距。
+  </p>
+
+  <!-- 图示：直接内联 SVG 嵌入，无需外部图片文件即可渲染 -->
+  <figure class="diagram">
+    <svg viewBox="0 0 600 170" role="img"
+         aria-label="三列等宽栅格示意图：每列宽度为 1fr，列与列之间由 gap 分隔">
+      <!-- 容器外框 -->
+      <rect x="1" y="30" width="598" height="120" rx="6"
+            fill="none" stroke="#cbd2d9" stroke-dasharray="5 4" />
+      <text x="300" y="18" text-anchor="middle"
+            font-size="13" fill="#616e7c">.grid 容器（display: grid）</text>
+
+      <!-- 第 1 列 -->
+      <rect x="20" y="50" width="160" height="80" rx="6" fill="#e3edff" stroke="#3e7bfa" />
+      <text x="100" y="95" text-anchor="middle" font-size="14" fill="#1f4fd1">1fr</text>
+      <!-- 第 2 列 -->
+      <rect x="220" y="50" width="160" height="80" rx="6" fill="#e3edff" stroke="#3e7bfa" />
+      <text x="300" y="95" text-anchor="middle" font-size="14" fill="#1f4fd1">1fr</text>
+      <!-- 第 3 列 -->
+      <rect x="420" y="50" width="160" height="80" rx="6" fill="#e3edff" stroke="#3e7bfa" />
+      <text x="500" y="95" text-anchor="middle" font-size="14" fill="#1f4fd1">1fr</text>
+
+      <!-- gap 标注 -->
+      <text x="200" y="150" text-anchor="middle" font-size="11" fill="#9aa5b1">gap</text>
+      <text x="400" y="150" text-anchor="middle" font-size="11" fill="#9aa5b1">gap</text>
+      <path d="M180 140 H220" stroke="#9aa5b1" />
+      <path d="M380 140 H420" stroke="#9aa5b1" />
+    </svg>
+    <figcaption style="margin-top:.5rem;color:#616e7c;font-size:.85rem;text-align:center;">
+      三列宽度按 <code>1fr : 1fr : 1fr</code> 平分剩余空间，列间由 <code>gap</code> 分隔。
+    </figcaption>
+  </figure>
+
+  <!-- 实际栅格 + 卡片示例 -->
+  <div class="grid">
+    <article class="card">
+      <span class="badge">设计</span>
+      <h2>等宽列</h2>
+      <p>repeat(3, 1fr) 让三列平均分配容器可用宽度，自动适配父级尺寸。</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">间距</span>
+      <h2>gap 控距</h2>
+      <p>gap 取代了传统的 margin 写法，间距只出现在轨道之间，边缘不会多出空白。</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">响应式</span>
+      <h2>自动换行</h2>
+      <p>窄屏时通过媒体查询把列数降为 2 或 1，卡片自然重排。</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">语义</span>
+      <h2>结构清晰</h2>
+      <p>容器负责布局，卡片只关心自身内容，职责分离便于维护。</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">对齐</span>
+      <h2>整齐一致</h2>
+      <p>同一行卡片高度由内容撑开，列对齐天然整齐，无需手动计算宽度。</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">扩展</span>
+      <h2>易于增减</h2>
+      <p>新增卡片直接放进 .grid 即可，无需改动任何宽度或浮动样式。</p>
+    </article>
+  </div>
+</body>
+</html>
