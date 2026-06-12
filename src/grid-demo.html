@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 栅格布局 — 小卡片示例</title>
+  <style>
+    /* ============ 基础重置 ============ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    /* ============ 页面标题 ============ */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      color: #1a1a2e;
+    }
+
+    .page-header p {
+      margin-top: 0.5rem;
+      color: #666;
+    }
+
+    /* ============ 章节标题 ============ */
+    .section-title {
+      font-size: 1.25rem;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #6c63ff;
+      color: #1a1a2e;
+      display: inline-block;
+    }
+
+    /* ============ 核心：Grid 栅格容器 ============ */
+
+    /*
+     * grid-template-columns: repeat(3, 1fr)
+     *   → 把容器分成 3 列，每列占可用空间的 1 等份
+     *
+     * gap: 1.5rem
+     *   → 行与列之间的间距均为 1.5rem
+     */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ============ 卡片样式 ============ */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: #1a1a2e;
+    }
+
+    .card-body p {
+      font-size: 0.875rem;
+      color: #555;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .tag--purple { background: #6c63ff; }
+    .tag--green  { background: #2ecc71; }
+    .tag--orange { background: #e67e22; }
+    .tag--blue   { background: #3498db; }
+    .tag--red    { background: #e74c3c; }
+    .tag--teal   { background: #1abc9c; }
+
+    /* ============ 对比演示区 ============ */
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .demo-box {
+      flex: 1 1 300px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .demo-box h4 {
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .demo-box code {
+      display: block;
+      background: #f7f7fa;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #6c63ff;
+      margin-bottom: 1rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* gap 对比：无 gap */
+    .grid-no-gap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .grid-no-gap .mini-card {
+      background: #dfe6e9;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      border: 1px solid #b2bec3;
+    }
+
+    /* gap 对比：有 gap */
+    .grid-with-gap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .grid-with-gap .mini-card {
+      background: #6c63ff;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* ============ 响应式：窄屏自动变 2 列 / 1 列 ============ */
+    @media (max-width: 900px) {
+      .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 页头 ========== -->
+  <header class="page-header">
+    <h1>CSS Grid 栅格布局 · 小卡片示例</h1>
+    <p>grid-template-columns: repeat(3, 1fr) + gap 用法演示</p>
+  </header>
+
+  <!-- ========== 1. 主卡片网格 ========== -->
+  <h2 class="section-title">三列卡片网格</h2>
+
+  <div class="grid-container">
+    <!-- 卡片 1 -->
+    <article class="card">
+      <img class="card-image"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='160'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c63ff'/%3E%3Cstop offset='1' stop-color='%233f3d9e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23a)' width='400' height='160'/%3E%3Ctext x='200' y='88' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E%F0%9F%8E%A8 Design%3C/text%3E%3C/svg%3E"
+           alt="Design">
+      <div class="card-body">
+        <h3>设计系统</h3>
+        <p>使用 Grid 布局快速搭建整齐划一的卡片界面，告别手动计算宽度。</p>
+        <span class="tag tag--purple">UI</span>
+      </div>
+    </article>
+
+    <!-- 卡片 2 -->
+    <article class="card">
+      <img class="card-image"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='160'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ecc71'/%3E%3Cstop offset='1' stop-color='%2316a085'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23b)' width='400' height='160'/%3E%3Ctext x='200' y='88' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E%F0%9F%92%BB Code%3C/text%3E%3C/svg%3E"
+           alt="Code">
+      <div class="card-body">
+        <h3>前端开发</h3>
+        <p>repeat(3, 1fr) 让三列等宽，配合 gap 轻松控制间距。</p>
+        <span class="tag tag--green">CSS</span>
+      </div>
+    </article>
+
+    <!-- 卡片 3 -->
+    <article class="card">
+      <img class="card-image"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='160'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e67e22'/%3E%3Cstop offset='1' stop-color='%23d35400'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23c)' width='400' height='160'/%3E%3Ctext x='200' y='88' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E%F0%9F%93%8A Data%3C/text%3E%3C/svg%3E"
+           alt="Data">
+      <div class="card-body">
+        <h3>数据可视化</h3>
+        <p>栅格布局天然适合仪表盘场景，卡片自动排列换行。</p>
+        <span class="tag tag--orange">Analytics</span>
+      </div>
+    </article>
+
+    <!-- 卡片 4 -->
+    <article class="card">
+      <img class="card-image"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='160'%3E%3Cdefs%3E%3ClinearGradient id='d' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233498db'/%3E%3Cstop offset='1' stop-color='%232471a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23d)' width='400' height='160'/%3E%3Ctext x='200' y='88' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E%F0%9F%9A%80 Deploy%3C/text%3E%3C/svg%3E"
+           alt="Deploy">
+      <div class="card-body">
+        <h3>持续部署</h3>
+        <p>响应式 Grid 配合媒体查询，不同断点自动调整列数。</p>
+        <span class="tag tag--blue">DevOps</span>
+      </div>
+    </article>
+
+    <!-- 卡片 5 -->
+    <article class="card">
+      <img class="card-image"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='160'%3E%3Cdefs%3E%3ClinearGradient id='e' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e74c3c'/%3E%3Cstop offset='1' stop-color='%23c0392b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23e)' width='400' height='160'/%3E%3Ctext x='200' y='88' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E%F0%9F%94%92 Security%3C/text%3E%3C/svg%3E"
+           alt="Security">
+      <div class="card-body">
+        <h3>安全防护</h3>
+        <p>卡片容器隔离性好，每个模块独立维护，互不影响。</p>
+        <span class="tag tag--red">Security</span>
+      </div>
+    </article>
+
+    <!-- 卡片 6 -->
+    <article class="card">
+      <img class="card-image"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='160'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231abc9c'/%3E%3Cstop offset='1' stop-color='%2316a085'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23f)' width='400' height='160'/%3E%3Ctext x='200' y='88' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'%3E%E2%9A%A1 Perf%3C/text%3E%3C/svg%3E"
+           alt="Performance">
+      <div class="card-body">
+        <h3>性能优化</h3>
+        <p>Grid 由浏览器原生计算布局，性能优于 JavaScript 方案。</p>
+        <span class="tag tag--teal">Performance</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- ========== 2. gap 对比演示 ========== -->
+  <h2 class="section-title">gap 间距对比</h2>
+
+  <div class="demo-row">
+    <!-- 无 gap -->
+    <div class="demo-box">
+      <h4>❌ gap: 0（无间距）</h4>
+      <code>grid-template-columns: repeat(3, 1fr);
+gap: 0;</code>
+      <div class="grid-no-gap">
+        <div class="mini-card">1</div>
+        <div class="mini-card">2</div>
+        <div class="mini-card">3</div>
+        <div class="mini-card">4</div>
+        <div class="mini-card">5</div>
+        <div class="mini-card">6</div>
+      </div>
+    </div>
+
+    <!-- 有 gap -->
+    <div class="demo-box">
+      <h4>✅ gap: 1rem（有间距）</h4>
+      <code>grid-template-columns: repeat(3, 1fr);
+gap: 1rem;</code>
+      <div class="grid-with-gap">
+        <div class="mini-card">1</div>
+        <div class="mini-card">2</div>
+        <div class="mini-card">3</div>
+        <div class="mini-card">4</div>
+        <div class="mini-card">5</div>
+        <div class="mini-card">6</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 3. 不同列数对比 ========== -->
+  <h2 class="section-title">不同列数效果对比</h2>
+
+  <div class="demo-row">
+    <div class="demo-box">
+      <h4>2 列</h4>
+      <code>grid-template-columns: repeat(2, 1fr);</code>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem;">
+        <div class="mini-card" style="background:#6c63ff;color:#fff;padding:1rem;text-align:center;border-radius:8px;">A</div>
+        <div class="mini-card" style="background:#6c63ff;color:#fff;padding:1rem;text-align:center;border-radius:8px;">B</div>
+        <div class="mini-card" style="background:#6c63ff;color:#fff;padding:1rem;text-align:center;border-radius:8px;">C</div>
+        <div class="mini-card" style="background:#6c63ff;color:#fff;padding:1rem;text-align:center;border-radius:8px;">D</div>
+      </div>
+    </div>
+
+    <div class="demo-box">
+      <h4>3 列</h4>
+      <code>grid-template-columns: repeat(3, 1fr);</code>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem;">
+        <div class="mini-card" style="background:#2ecc71;color:#fff;padding:1rem;text-align:center;border-radius:8px;">A</div>
+        <div class="mini-card" style="background:#2ecc71;color:#fff;padding:1rem;text-align:center;border-radius:8px;">B</div>
+        <div class="mini-card" style="background:#2ecc71;color:#fff;padding:1rem;text-align:center;border-radius:8px;">C</div>
+        <div class="mini-card" style="background:#2ecc71;color:#fff;padding:1rem;text-align:center;border-radius:8px;">D</div>
+        <div class="mini-card" style="background:#2ecc71;color:#fff;padding:1rem;text-align:center;border-radius:8px;">E</div>
+        <div class="mini-card" style="background:#2ecc71;color:#fff;padding:1rem;text-align:center;border-radius:8px;">F</div>
+      </div>
+    </div>
+
+    <div class="demo-box">
+      <h4>4 列</h4>
+      <code>grid-template-columns: repeat(4, 1fr);</code>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem;">
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">A</div>
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">B</div>
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">C</div>
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">D</div>
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">E</div>
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">F</div>
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">G</div>
+        <div class="mini-card" style="background:#e67e22;color:#fff;padding:1rem;text-align:center;border-radius:8px;">H</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
